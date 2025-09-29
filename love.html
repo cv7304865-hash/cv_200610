@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: "Segoe UI", sans-serif;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    #hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 24px;
+      animation: flotar 5s linear infinite;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    .envelope-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      flex-direction: column;
+    }
+
+    .envelope {
+      width: 450px;
+      height: 300px;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .panel {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .front {
+      background: linear-gradient(180deg,#ff4d6d,#ff8fa3);
+      z-index: 3;
+      padding: 20px;
+      box-sizing: border-box;
+      border: 2px solid rgba(0,0,0,0.1);
+      flex-direction: column;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .flap {
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg,#ff1a40,#ff7a85);
+      border-bottom-left-radius: 225px 110px;
+      border-bottom-right-radius: 225px 110px;
+      transform-origin: top center;
+      z-index: 4;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#fff;
+      font-size: 1.2rem;
+      transition: transform 600ms ease, z-index 600ms ease;
+    }
+
+    .back {
+      background: linear-gradient(180deg,#ff6b81,#ff9aa2);
+      border: 2px solid rgba(0,0,0,0.1);
+      z-index: 1;
+    }
+
+    .letter {
+      position: absolute;
+      width: 90%;
+      height: 85%;
+      left: 5%;
+      top: 7%;
+      background: #fff;
+      border-radius: 8px;
+      padding: 22px;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: opacity 600ms ease, transform 600ms ease;
+      z-index: 2;
+      text-align: left;
+      color: #332;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      overflow-y: auto;
+    }
+
+    .letter h2 {
+      margin: 2px 0 6px 0;
+      font-size: 1.4rem;
+      color: #b33a4a;
+    }
+
+    .letter p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin: 6px 0;
+    }
+
+    .envelope.open .flap {
+      transform: translateY(-52%) rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope.open .letter {
+      opacity: 1;
+      transform: translateY(-30px);
+    }
+
+    .envelope.open .front {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+
+    .para-label {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.95);
+      z-index: 2;
+    }
+
+    .hint {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      color: rgba(255,255,255,0.95);
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="panel front">
+        <div class="flap"></div>
+      </div>
+      <div class="panel back"></div>
+      <div class="letter" id="letter">
+        <h2>💌 Mensaje</h2>
+        <p id="innerMessage"></p>
+      </div>
+    </div>
+    <div class="para-label">Para: Mi Amor</div>
+    <div class="hint">Haz clic en el sobre para abrirlo</div>
+  </div>
+
+  <script>
+    const mensajeLargo = `
+      <strong>MI VIDA</strong><br><br>
+      Tú lo eres todo para mí,<br>
+      te amo como no te lo imaginas,<br>
+      tienes esa parte de mí que nadie más tiene.<br>
+      Siempre serás la más importante en mi vida.<br>
+      Jamás dudes lo mucho que te amo.<br>
+      Estaré contigo en esta vida y en todas las que se puedan. 💖<br><br>
+
+      Desde el primer momento en que te vi,<br>
+      supe que mi vida cambiaría para siempre.<br>
+      Tu sonrisa ilumina mis días, y tu presencia me da paz.<br>
+      Cada instante contigo es un regalo que atesoro profundamente.<br><br>
+
+      <em>Te amo muchísimo.</em> 🌹
+    `;
+
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 28 + 12 + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(crearCorazon, 400);
+
+    const envelope = document.getElementById("envelope");
+    const innerMessage = document.getElementById("innerMessage");
+
+    envelope.addEventListener("click", () => {
+      if (!envelope.classList.contains("open")) {
+        envelope.classList.add("open");
+        innerMessage.innerHTML = mensajeLargo;
+      } else {
+        envelope.classList.remove("open");
+        innerMessage.innerHTML = "";
+      }
+    });
+  </script>
+</body>
+</html>
